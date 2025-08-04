@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+</head>
+<body>
+    <div class="align-item-center justify-content-center p-5">
+                <h6 style="margin-left: 200px;">calculator</h6>
+
+      <div class="align-item-center justify-content-between shadow p-2" style="background-color: rgb(44, 2, 41); height: 550px; width:460px;" >
+        <div style="height: 100px; background-color:rgb(113, 112, 112);">
+            <input id="output" class="input" type="text" placeholder="0" style="height: 80px; width: 430px; margin: 5px;">
+        </div>
+        <div class="buttons">
+       <div class="shadow align-item-center  " style="background-color: rgb(7, 0, 0); height:420px; margin-top: 10px; ">
+        <div class="row">
+        <button id="clear" onclick="clearAll()" class=" orange btn btn-info px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">AC</button>
+        <button id="remove" onclick="removeLastItem()" class="orange btn btn-info px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">C</button>
+        <button id="modulo" onclick="displayData('%')"  class="orange btn btn-info px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">%</button>
+        <button id="divide" onclick="displayData('/')" class="orange btn btn-primary px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px; ">/</button>
+        </div>
+        <div class="row">
+         <button id="seven" onclick="displayData('7')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">7</button>
+        <button id="eight" onclick="displayData('8')"  class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">8</button>
+        <button id="nine" onclick="displayData('9')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">9</button>
+        <button id="multiply" onclick="displayData('*')" class="btn btn-primary px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">*</button> 
+        </div>
+        <div class="row">
+        <button id="four" onclick="displayData('4')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">4</button>
+        <button id="five" onclick="displayData('5')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">5</button>
+        <button id="six" onclick="displayData('6')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">6</button>
+        <button id="subscript" onclick="displayData('-')" class="btn btn-primary px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">-</button> 
+        </div>
+        <div class="row">
+        <button id="one" onclick="displayData('1')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">1</button>
+        <button id="two" onclick="displayData('2')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">2</button>
+        <button id="three" onclick="displayData('3')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">3</button>
+        <button id="add" onclick="displayData('+')" class="btn btn-primary px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">+</button> 
+        </div>
+        <div class="row">
+        <button id="doublezero" onclick="displayData('00')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">00</button>
+        <button id="zero" onclick="displayData('0')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">0</button>
+        <button id="dot" onclick="displayData('.')" class="btn btn-light px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">.</button>
+        <button  id="equals" onclick="displayResult()" class="btn btn-primary px-3" style="width:90px; height:70px; margin-left:15px;margin-top: 10px;">=</button>
+        </div>
+
+        </div>
+        </div>
+    </div>
+ </div> 
+</body>
+<script>
+    displayData=(data)=>{
+       output=document.getElementById('output')
+       output.value+=data
+    }
+    // removeLastItem=()=>{
+    //     output.document.getElementById('output')
+    //     output.value=output.value.slice(0,-1)
+    // }
+    removeLastItem = () => {
+    const output = document.getElementById('output'); // ✅ Correctly get the element
+    output.value = output.value.slice(0, -1);         // ✅ Remove last character
+}
+clearAll=()=>{
+   const  output=document.getElementById('output')
+    output.value=''
+    output.placeholder=0
+}
+displayResult=()=>{
+   const  output=document.getElementById('output')
+   try{
+    console.log("inside try");
+    
+    output.value=eval(output.value)
+
+   }
+   catch{
+    console.log("inside catch");
+    
+    output.value=""
+    output.placeholder='invalid expression'
+   }
+   finally{
+    console.log("operation completed");
+    
+   }
+}
+
+
+</script>
+</html>
